@@ -30,10 +30,18 @@ mapfile -t TODO < <(awk -v s="## $SECTION" '$0==s{f=1;next} /^## /{f=0} f && /^-
 echo "${#TODO[@]} élément(s) à traiter ($SECTION)"
 # Une commande par appel (pas de &&, |, cd) : en boucle, personne ne peut accepter une commande hors de cette liste.
 TOOLS="Read,Write,Edit,Glob,Grep,Agent,Task,Bash(npm run *),Bash(npx playwright *),Bash(npx lhci *),Bash(npx eslint *),Bash(npx tsc *),Bash(npx --no-install *),Bash(npx storybook *),Bash(git status),Bash(git diff *),mcp__figma,mcp__plugin_figma_figma,mcp__storybook,mcp__next-devtools"
+# Durée de chaque élément (vitesse du workflow) : workflow/logs/durees.csv, lu par /decade-front:conso.
+DUREES="workflow/logs/durees.csv"
+[ -f "$DUREES" ] || echo "date;boucle;element;secondes;statut" > "$DUREES"
 for item in "${TODO[@]}"; do
   echo "▶ $item"
+  T0=$(date +%s); RC=0
   claude -p "$CMD $item" --model "$MODEL" --permission-mode acceptEdits --allowedTools "$TOOLS" \
-    --max-turns "$TURNS" --output-format text | tee "workflow/logs/$KIND-$item.log" | tail -3
+    --max-turns "$TURNS" --output-format text | tee "workflow/logs/$KIND-$item.log" | tail -3 || RC=$?
+  if grep -qF -- "- [x] $item" "$BACKLOG"; then STATUT="vert"; elif [ -f "$STOP" ]; then STATUT="bloque"; else STATUT="non-coche"; fi
+  echo "$(date +%Y-%m-%dT%H:%M:%S);$KIND;$item;$(( $(date +%s) - T0 ));$STATUT" >> "$DUREES"
+  echo "  $STATUT en $(( $(date +%s) - T0 )) s"
+  if [ "${RC:-0}" -ne 0 ]; then exit "$RC"; fi   # même arrêt qu’avant la 1.10 si Claude Code échoue
   if [ -f "$STOP" ]; then
     echo "⛔ Boucle arrêtée : un contrôle n’a pas pu s’exécuter (verdict BLOQUÉ). Rien n’est coché à tort."
     cat "$STOP"

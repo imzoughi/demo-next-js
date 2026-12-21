@@ -32,11 +32,19 @@ foreach ($line in Get-Content workflow/backlog.md -Encoding UTF8) {
 Write-Host "$($todo.Count) élément(s) à traiter ($section)"
 # Une commande par appel (pas de &&, |, cd) : en boucle, personne ne peut accepter une commande hors de cette liste.
 $tools = "Read,Write,Edit,Glob,Grep,Agent,Task,Bash(npm run *),Bash(npx playwright *),Bash(npx lhci *),Bash(npx eslint *),Bash(npx tsc *),Bash(npx --no-install *),Bash(npx storybook *),Bash(git status),Bash(git diff *),mcp__figma,mcp__plugin_figma_figma,mcp__storybook,mcp__next-devtools"
+# Durée de chaque élément (vitesse du workflow) : workflow/logs/durees.csv, lu par /decade-front:conso.
+$durees = "workflow/logs/durees.csv"
+if (-not (Test-Path $durees)) { "date;boucle;element;secondes;statut" | Set-Content -Path $durees -Encoding UTF8 }
 foreach ($item in $todo) {
   Write-Host "▶ $item"
+  $t0 = Get-Date
   $out = claude -p "$cmd $item" --model $model --permission-mode acceptEdits --allowedTools $tools --max-turns $turns --output-format text
   $out | Set-Content -Path "workflow/logs/$Kind-$item.log" -Encoding UTF8
   $out | Select-Object -Last 3
+  $sec = [int](New-TimeSpan -Start $t0 -End (Get-Date)).TotalSeconds
+  $statut = if (Select-String -Path workflow/backlog.md -SimpleMatch -Quiet -Encoding UTF8 -Pattern "- [x] $item") { "vert" } elseif (Test-Path $stop) { "bloque" } else { "non-coche" }
+  "$(Get-Date -Format s);$Kind;$item;$sec;$statut" | Add-Content -Path $durees -Encoding UTF8
+  Write-Host "  $statut en $sec s"
   if (Test-Path $stop) {
     Write-Host "⛔ Boucle arrêtée : un contrôle n’a pas pu s’exécuter (verdict BLOQUÉ). Rien n’est coché à tort."
     Get-Content $stop -Encoding UTF8 | Write-Host
