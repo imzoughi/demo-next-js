@@ -4,7 +4,7 @@
 import { TextLink } from '@/components/ui/TextLink/TextLink';
 import { formatPrice } from '@/lib/format';
 import { orderHref, routes } from '@/mocks/site';
-import { useAccount } from './AccountProvider';
+import { useAccount } from '../../_components/AccountProvider';
 import { PageTitle } from './PageTitle';
 import styles from './compte.module.scss';
 

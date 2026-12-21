@@ -36,7 +36,14 @@
     "cls": 0.1,
     "tbtMs": 300,
     "jsKo": 300,
-    "imagesKo": 200
+    "imagesKo": 200,
+    "routes": {
+      "compte": "/compte",
+      "compte-commandes": "/compte/commandes",
+      "compte-commande": "/compte/commandes/10530",
+      "compte-informations": "/compte/informations",
+      "compte-magasin": "/compte/magasin"
+    }
   },
   "outils": {
     "storybookMcp": true,

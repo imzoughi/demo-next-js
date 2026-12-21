@@ -24,7 +24,7 @@ const fiches: { page: string; route: string; components: string; data: string; s
 // Comportements de l’espace client (démo : aucune authentification réelle, session gardée dans l’onglet).
 const comportements = [
   "Sans session, /compte/ affiche la connexion (AuthForm) ; la création de compte utilise le même formulaire. Avec session, l’accueil montre la dernière commande, les adresses et le magasin favori.",
-  "Le menu du compte comporte quatre rubriques : Accueil, Commandes, Informations, Magasin. Sous 768 px, il se replie. La rubrique active reste en surbrillance, y compris sur une fiche de commande.",
+  "Le menu du compte comporte quatre rubriques : Accueil, Mes commandes, Mes informations, Mon magasin. Sous 768 px, il se replie. La rubrique active reste en surbrillance, y compris sur une fiche de commande.",
   "La liste des commandes mène aux trois fiches de démonstration (10530, 10517, 10482). Un numéro inconnu affiche la page introuvable.",
   "La fiche de commande montre la progression de la commande (CheckoutProgress) et son récapitulatif (OrderSummary).",
   "Informations : profil (prénom, nom, e-mail, téléphone), bloc « Mes adresses » (livraison, puis facturation : la case « identique à la livraison » masque les champs de facturation) et bloc séparé « Changer le mot de passe ». Les erreurs sont résumées en haut de chaque formulaire, la confirmation s’affiche dans un toast.",

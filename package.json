@@ -18,8 +18,11 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build",
     "shots": "playwright test --grep @shots",
+    "test:stories": "playwright test tests/stories.spec.ts",
     "test:ui": "playwright test",
-    "perf": "lhci autorun",
+    "perf": "lhci autorun --config=./lighthouserc.cjs",
+    "perf:desktop": "lhci autorun --config=./lighthouserc.desktop.cjs",
+    "perf:page": "node scripts/perf-page.mjs",
     "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {

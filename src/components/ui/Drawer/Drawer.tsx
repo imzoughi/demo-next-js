@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type AnimationEvent,
 import { createPortal } from 'react-dom';
 import { cx } from '@/lib/cx';
 import { useSafeId } from '@/lib/useSafeId';
+import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
 import styles from './Drawer.module.scss';
 
@@ -17,6 +18,10 @@ export interface DrawerProps {
   /** right (défaut), left, bottom, ou sheet : depuis le bas en mobile, à droite dès 768 px. */
   side?: 'right' | 'left' | 'bottom' | 'sheet';
   title: string;
+  /** inverse : bandeau sombre, titre en h5 et bouton « Fermer » avec texte (drawer du compte). */
+  tone?: 'default' | 'inverse';
+  /** Remplace le titre visible dans la barre du haut (ex. bouton retour) ; le titre reste lu par les lecteurs d'écran. */
+  headStart?: ReactNode;
   closeLabel?: string;
   /** Plein écran sous 768 px (true par défaut). */
   fullScreenMobile?: boolean;
@@ -40,6 +45,8 @@ export function Drawer({
   open,
   side = 'right',
   title,
+  tone = 'default',
+  headStart,
   closeLabel = 'Fermer',
   fullScreenMobile = true,
   static: isStatic,
@@ -158,11 +165,19 @@ export function Drawer({
         onKeyDown={isStatic ? undefined : onKeyDown}
         onAnimationEnd={ended}
       >
-        <div className={styles.head}>
-          <h2 id={titleId} className={cx(styles.title, 'h4')}>
+        <div className={cx(styles.head, tone === 'inverse' && styles.headInverse)}>
+          <h2 id={titleId} className={cx(styles.title, tone === 'inverse' ? 'h5' : 'h4', !!headStart && 'av-visually-hidden')}>
             {title}
           </h2>
-          <IconButton icon="x" label={closeLabel} size="md" onClick={() => close.current?.()} />
+          {headStart ? <div className={styles.headStart}>{headStart}</div> : null}
+          {tone === 'inverse' ? (
+            <button type="button" className={cx(styles.closeText, 'body-medium')} aria-label={closeLabel} onClick={() => close.current?.()}>
+              <span aria-hidden="true">Fermer</span>
+              <Icon name="x" size="md" />
+            </button>
+          ) : (
+            <IconButton icon="x" label={closeLabel} size="md" onClick={() => close.current?.()} />
+          )}
         </div>
         <div className={styles.body}>{children}</div>
         {footer ? <div className={styles.foot}>{footer}</div> : null}

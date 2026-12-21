@@ -46,41 +46,6 @@
   display: none;
 }
 
-.list {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-6);
-  margin: 0 auto;
-  list-style: none;
-  height: var(--size-header-nav);
-  align-items: stretch;
-}
-
-.cat {
-  display: inline-flex;
-  align-items: center;
-  height: 100%;
-  color: var(--color-text-brand);
-  text-decoration: none;
-  box-shadow: inset 0 0 0 0 var(--color-text-default);
-  transition: color var(--motion-duration-fast) var(--motion-ease-standard), box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
-  white-space: nowrap;
-}
-
-.cat:hover {
-  color: var(--color-text-default);
-  box-shadow: inset 0 calc(var(--size-border) * -1) 0 0 var(--color-text-default);
-}
-
-.cat.isCurrent {
-  color: var(--color-text-default);
-  box-shadow: inset 0 calc(var(--size-border-strong) * -1) 0 0 var(--color-text-default);
-}
-
-.cat:focus-visible {
-  outline-offset: calc(var(--size-focus-offset) * -1);
-}
-
 @container (min-width: 768px) {
   .bar {
     box-shadow: inset 0 calc(var(--size-border) * -1) 0 var(--color-border-default);
@@ -112,48 +77,4 @@
     display: block;
   }
 
-}
-
-@container (min-width: 768px) and (max-width: 1279px) {
-  .list {
-    gap: var(--space-5);
-  }
-
-}
-
-.mlist {
-  list-style: none;
-  margin: 0;
-  padding: var(--space-3) 0;
-}
-
-.mlistSub {
-  border-top: var(--size-border) solid var(--color-border-default);
-}
-
-.mcat {
-  display: flex;
-  align-items: center;
-  min-height: var(--size-button-md);
-  color: var(--color-text-default);
-  text-decoration: none;
-}
-
-.mcat:hover,
-.mcat.isCurrent {
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
-  text-decoration-thickness: var(--size-border);
-}
-
-.mcat.isCurrent {
-  text-decoration-thickness: var(--size-border-strong);
-}
-
-// Appui (menu mobile) : lien souligné, texte de couleur par défaut
-.mcat:active {
-  color: var(--color-text-default);
-  text-decoration-line: underline;
-  text-decoration-thickness: var(--size-border-strong);
-  text-underline-offset: var(--space-1);
 }

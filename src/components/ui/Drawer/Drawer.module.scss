@@ -114,6 +114,41 @@
   margin: 0;
 }
 
+/* Bandeau sombre : titre inversé, bouton « Fermer » (texte + croix) */
+.headInverse {
+  border-bottom: 0;
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.headInverse .title {
+  color: var(--color-text-inverse);
+}
+
+.closeText {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-target-min);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-text-inverse);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.closeText:hover {
+  background: var(--color-brand-primary);
+}
+
+.closeText:focus-visible {
+  outline-color: var(--color-focus-ring-inverse);
+}
+
 .body {
   flex: 1;
   overflow-y: auto;
@@ -183,4 +218,12 @@
   .sheet.bottom.isClosing .panel {
     animation: fade-out var(--motion-duration-fast) var(--motion-ease-standard) both;
   }
+}
+
+/* Contenu de tête à la place du titre (bouton retour) : occupe la place restante, « Fermer » reste à droite */
+.headStart {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
 }

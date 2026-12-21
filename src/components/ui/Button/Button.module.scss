@@ -31,7 +31,9 @@
   background: var(--av-btn-bg-hover);
 }
 
+// Appui : fond d'appui (par défaut le même que le survol) + léger retrait
 .root:active {
+  background: var(--av-btn-bg-press, var(--av-btn-bg-hover));
   transform: scale(var(--motion-scale-press));
 }
 
@@ -55,7 +57,8 @@
 
 .ghost {
   --av-btn-bg: transparent;
-  --av-btn-bg-hover: var(--color-surface-hover);
+  --av-btn-bg-hover: var(--color-surface-subtle);
+  --av-btn-bg-press: var(--color-surface-hover);
   --av-btn-fg: var(--color-text-default);
 }
 
@@ -84,6 +87,7 @@
 .root.isDisabled:active,
 .root:disabled:active,
 .root.isLoading:active {
+  background: var(--av-btn-bg);
   transform: none;
 }
 

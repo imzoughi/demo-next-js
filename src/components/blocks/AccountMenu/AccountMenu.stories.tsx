@@ -5,7 +5,7 @@ const meta = {
   title: 'Sections de page/AccountMenu',
   component: AccountMenu,
   tags: ['autodocs'],
-  args: { active: 'profil' },
+  args: { active: 'accueil' },
   decorators: [
     (Story) => (
       <div style={{ padding: 'var(--space-5)' }}>

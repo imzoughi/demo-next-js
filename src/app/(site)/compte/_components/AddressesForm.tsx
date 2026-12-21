@@ -9,7 +9,7 @@ import { Icon } from '@/components/ui/Icon/Icon';
 import { Checkbox } from '@/components/ui/Checkbox/Checkbox';
 import { TextInput } from '@/components/ui/TextInput/TextInput';
 import type { PostalAddress } from '@/lib/api';
-import { useAccount } from './AccountProvider';
+import { useAccount } from '../../_components/AccountProvider';
 import { PHONE_ERROR, PHONE_RE, REQUIRED, Summary, focusFirst, without, type Errors } from './formUtils';
 import styles from './compte.module.scss';
 

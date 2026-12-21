@@ -10,15 +10,15 @@ import { Icon } from '@/components/ui/Icon/Icon';
 import { Skeleton } from '@/components/ui/Skeleton/Skeleton';
 import { cx } from '@/lib/cx';
 import { routes } from '@/mocks/site';
-import { useAccount } from './AccountProvider';
+import { useAccount } from '../../_components/AccountProvider';
 import { PageTitle } from './PageTitle';
 import styles from './compte.module.scss';
 
 const MENU: AccountMenuItem[] = [
   { id: 'accueil', label: 'Accueil', icon: 'circle-user', href: routes.account },
-  { id: 'commandes', label: 'Commandes', icon: 'package', href: routes.accountOrders },
-  { id: 'informations', label: 'Informations', icon: 'lock', href: routes.accountInfo },
-  { id: 'magasin', label: 'Magasin', icon: 'map-pin', href: routes.accountStore },
+  { id: 'commandes', label: 'Mes commandes', icon: 'package', href: routes.accountOrders },
+  { id: 'informations', label: 'Mes informations', icon: 'lock', href: routes.accountInfo },
+  { id: 'magasin', label: 'Mon magasin', icon: 'map-pin', href: routes.accountStore },
 ];
 
 /** Entrée de menu active selon l'adresse (la fiche d'une commande reste sous « Commandes »). */

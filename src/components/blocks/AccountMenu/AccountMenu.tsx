@@ -13,9 +13,10 @@ export interface AccountMenuItem {
 }
 
 const ITEMS: AccountMenuItem[] = [
-  { id: 'profil', label: 'Profil', icon: 'circle-user' },
-  { id: 'commandes', label: 'Commandes', icon: 'package' },
-  { id: 'adresses', label: 'Adresses', icon: 'map-pin' },
+  { id: 'accueil', label: 'Accueil', icon: 'circle-user' },
+  { id: 'commandes', label: 'Mes commandes', icon: 'package' },
+  { id: 'informations', label: 'Mes informations', icon: 'lock' },
+  { id: 'magasin', label: 'Mon magasin', icon: 'map-pin' },
 ];
 
 export interface AccountMenuProps {

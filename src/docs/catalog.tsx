@@ -24,6 +24,9 @@ import * as ProductCardStories from "@/components/blocks/ProductCard/ProductCard
 import * as BannerStories from "@/components/blocks/Banner/Banner.stories";
 import * as BreadcrumbStories from "@/components/blocks/Breadcrumb/Breadcrumb.stories";
 import * as FooterStories from "@/components/blocks/Footer/Footer.stories";
+import * as MegaMenuStories from "@/components/blocks/MegaMenu/MegaMenu.stories";
+import * as MobileMenuStories from "@/components/blocks/MobileMenu/MobileMenu.stories";
+import * as AccountDrawerStories from "@/components/blocks/AccountDrawer/AccountDrawer.stories";
 import * as TopNavStories from "@/components/blocks/TopNav/TopNav.stories";
 import * as AccountMenuStories from "@/components/blocks/AccountMenu/AccountMenu.stories";
 import * as AuthFormStories from "@/components/blocks/AuthForm/AuthForm.stories";
@@ -75,6 +78,9 @@ export const components: Entry[] = [
   { id: "breadcrumb", title: "Breadcrumb", group: "Navigation", ds: "Breadcrumb", files: ["src/components/blocks/Breadcrumb/Breadcrumb.tsx", "Breadcrumb.module.scss", "Breadcrumb.stories.tsx"], examples: toExamples("Breadcrumb", BreadcrumbStories) },
   { id: "footer", title: "Footer", group: "Navigation", ds: "Footer", files: ["src/components/blocks/Footer/Footer.tsx", "Footer.module.scss", "Footer.stories.tsx"], examples: toExamples("Footer", FooterStories) },
   { id: "top-nav", title: "TopNav", group: "Navigation", ds: "TopNav", files: ["src/components/blocks/TopNav/TopNav.tsx", "TopNav.module.scss", "TopNav.stories.tsx"], examples: toExamples("TopNav", TopNavStories) },
+  { id: "mega-menu", title: "MegaMenu", group: "Navigation", files: ["src/components/blocks/MegaMenu/MegaMenu.tsx", "MegaMenu.module.scss", "MegaMenu.stories.tsx", "MenuImage.tsx"], page: "Toutes les pages (en-tête, dès 768 px)", examples: toExamples("MegaMenu", MegaMenuStories) },
+  { id: "mobile-menu", title: "MobileMenu", group: "Navigation", files: ["src/components/blocks/MobileMenu/MobileMenu.tsx", "MobileMenu.module.scss", "MobileMenu.stories.tsx"], page: "Toutes les pages (en-tête, sous 768 px)", examples: toExamples("MobileMenu", MobileMenuStories) },
+  { id: "account-drawer", title: "AccountDrawer", group: "Navigation", files: ["src/components/blocks/AccountDrawer/AccountDrawer.tsx", "AccountDrawer.module.scss", "AccountDrawer.stories.tsx"], page: "Toutes les pages (en-tête, icône Mon compte)", examples: toExamples("AccountDrawer", AccountDrawerStories) },
   { id: "account-menu", title: "AccountMenu", group: "Sections de page", ds: "AccountMenu", files: ["src/components/blocks/AccountMenu/AccountMenu.tsx", "AccountMenu.module.scss", "AccountMenu.stories.tsx"], page: "Toutes les pages du compte", examples: toExamples("AccountMenu", AccountMenuStories) },
   { id: "auth-form", title: "AuthForm", group: "Sections de page", ds: "AuthForm", files: ["src/components/blocks/AuthForm/AuthForm.tsx", "AuthForm.module.scss", "AuthForm.stories.tsx"], page: "Compte (connexion)", examples: toExamples("AuthForm", AuthFormStories) },
   { id: "checkout-progress", title: "CheckoutProgress", group: "Sections de page", ds: "CheckoutProgress", files: ["src/components/blocks/CheckoutProgress/CheckoutProgress.tsx", "CheckoutProgress.module.scss", "CheckoutProgress.stories.tsx"], page: "Paiement et fiche de commande", examples: toExamples("CheckoutProgress", CheckoutProgressStories) },

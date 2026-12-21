@@ -1,0 +1,226 @@
+// MegaMenu : rangée de catégories et panneau pleine largeur (3 niveaux + images). Tokens en variables CSS uniquement.
+@use '../../../styles/motion' as *;
+
+@include kf-fade-in;
+
+.root {
+  // Dimensions propres au méga-menu (absentes des tokens) : lignes de liens 36 px, images 280 × 200 (ratio dans MenuImage).
+  --menu-link-height: 36px;
+  --menu-image-width: 280px;
+
+  position: relative;
+  z-index: var(--z-sticky);
+}
+
+.list {
+  display: flex;
+  justify-content: safe center;
+  gap: 0;
+  margin: 0 auto;
+  padding-block: 0;
+  list-style: none;
+  height: var(--size-header-nav);
+  align-items: stretch;
+}
+
+.item {
+  display: flex;
+}
+
+/* ——— Niveau 1 : déclencheur ——— */
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  min-width: var(--size-target-min);
+  margin: 0;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-brand);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.cat:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-default);
+}
+
+.cat:focus-visible {
+  outline-offset: calc(var(--size-focus-ring) * -1);
+}
+
+.cat.isCurrent {
+  color: var(--color-text-default);
+  box-shadow: inset 0 calc(var(--size-border-strong) * -1) 0 0 var(--color-brand-primary);
+}
+
+.cat.isOpen,
+.cat.isOpen:hover {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-default);
+  box-shadow: inset 0 calc(var(--size-border-strong) * -1) 0 0 var(--color-action-primary);
+}
+
+/* Icône de catégorie : masquée entre 768 et 1279 px pour que la rangée tienne ; visible dès 1280 px. */
+.cat .catIcon {
+  display: none;
+}
+
+.chevron {
+  margin-left: calc(var(--space-2) * -1 + var(--space-1));
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.isOpen .chevron {
+  transform: rotate(180deg);
+}
+
+/* ——— Voile et panneau ——— */
+.veil {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100dvh;
+  background: var(--color-overlay);
+  animation: fade-in var(--motion-duration-fast) var(--motion-ease-enter) both;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+  border-bottom: var(--size-border) solid var(--color-border-default);
+  animation: panel-in var(--motion-duration-fast) var(--motion-ease-enter) both;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-distance-small) * -1));
+  }
+}
+
+@include motion-reduce {
+  .panel {
+    animation-name: fade-in;
+  }
+
+  .chevron {
+    transition: none;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  padding-block: var(--space-7);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-content: start;
+}
+
+.colTitle {
+  margin-bottom: var(--space-3);
+  color: var(--color-text-default);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ——— Niveaux 2 et 3 ——— */
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--menu-link-height);
+  padding-inline: var(--space-2);
+  margin-inline: calc(var(--space-2) * -1);
+  color: var(--color-text-brand);
+  text-decoration: none;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.arrow {
+  visibility: hidden;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-default);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+  visibility: visible;
+}
+
+.link:focus-visible {
+  outline-offset: calc(var(--size-focus-ring) * -1);
+}
+
+.all {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+/* ——— Images : dès 1280 px (conteneur) ——— */
+.images {
+  display: none;
+}
+
+@container (min-width: 1280px) {
+  .list {
+    gap: var(--space-2);
+  }
+
+  .cat {
+    padding-inline: var(--space-3);
+  }
+
+  .cat .catIcon {
+    display: inline-block;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-8);
+  }
+
+  .images {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .image {
+    width: var(--menu-image-width);
+  }
+}

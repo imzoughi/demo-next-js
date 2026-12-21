@@ -1,0 +1,211 @@
+// MobileMenu : trois couches plein écran dans le Drawer gauche. Tokens en variables CSS uniquement.
+@use '../../../styles/motion' as *;
+
+@include kf-fade-in;
+
+.stage {
+  // Hauteur des lignes (69 px) et pastille d'icône (40 px) fixées par la spec, absentes des tokens.
+  --menu-row-height: 69px;
+  --menu-bubble: 40px;
+
+  display: flex;
+  flex-direction: column;
+  // Pleine largeur du panneau : on annule le retrait latéral du corps du Drawer et on colle l'entrée sombre en bas.
+  margin-inline: calc(var(--space-5) * -1);
+  margin-bottom: calc(var(--space-5) * -1);
+  min-height: calc(100% + var(--space-5));
+  overflow-x: clip;
+}
+
+.layer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* ——— Navigation entre couches ——— */
+.fromRight {
+  animation: layer-in-right var(--motion-duration-base) var(--motion-ease-enter) both;
+}
+
+.fromLeft {
+  animation: layer-in-left var(--motion-duration-base) var(--motion-ease-enter) both;
+}
+
+@keyframes layer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes layer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@include motion-reduce {
+  .fromRight,
+  .fromLeft {
+    animation: fade-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+  }
+}
+
+/* ——— Lignes ——— */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listTop {
+  border-top: var(--size-border) solid var(--color-border-default);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: var(--menu-row-height);
+  margin: 0;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-bottom: var(--size-border) solid var(--color-border-default);
+  background: transparent;
+  color: var(--color-text-default);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--color-surface-subtle);
+}
+
+.row:focus-visible {
+  outline-offset: calc(var(--size-focus-ring) * -1);
+}
+
+.row:active {
+  background: var(--color-surface-hover);
+  box-shadow: inset var(--space-1) 0 0 0 var(--color-brand-primary);
+}
+
+.row[aria-current='page'] .label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--size-border-strong);
+  text-underline-offset: var(--space-1);
+}
+
+.bubble {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--menu-bubble);
+  height: var(--menu-bubble);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-brand);
+}
+
+.label {
+  flex: 1;
+}
+
+/* ——— Couches 2 et 3 : retour, fil d'Ariane, titre ——— */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--size-target-min);
+  margin: 0;
+  margin-left: calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-brand);
+  font: inherit;
+  cursor: pointer;
+}
+
+.back:hover {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-default);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5) var(--space-5);
+}
+
+.crumb {
+  margin: 0;
+  color: var(--color-text-brand);
+}
+
+.title {
+  color: var(--color-text-default);
+  outline: none;
+}
+
+.images {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+@container (min-width: 768px) {
+  .images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+/* ——— Entrée « compte » (sombre) ——— */
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-5);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+// Version bouton (ouvre le drawer « Mon compte ») : remise à zéro du style natif.
+button.account {
+  width: 100%;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: var(--radius-none);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accountText {
+  display: flex;
+  flex-direction: column;
+}
+
+.account:hover .accountText > :first-child {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.account:focus-visible {
+  outline-offset: calc(var(--size-focus-ring) * -1);
+}

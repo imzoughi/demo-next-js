@@ -12,7 +12,7 @@ import { cx } from '@/lib/cx';
 import { formatOpeningHours, getStoreStatus } from '@/lib/storeHours';
 import { useMinuteClock } from '@/lib/useMinuteClock';
 import { plural } from '@/data/plural';
-import { useAccount } from './AccountProvider';
+import { useAccount } from '../../_components/AccountProvider';
 import { PageTitle } from './PageTitle';
 import { StoreMap, type FocusRequest } from './StoreMap';
 import { StoreStatus } from './StoreStatus';

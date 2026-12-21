@@ -10,7 +10,7 @@ import { TextInput } from '@/components/ui/TextInput/TextInput';
 import { Toast } from '@/components/ui/Toast/Toast';
 import { cx } from '@/lib/cx';
 import { AddressesForm } from './AddressesForm';
-import { useAccount } from './AccountProvider';
+import { useAccount } from '../../_components/AccountProvider';
 import { PHONE_ERROR, PHONE_RE, REQUIRED, Summary, focusFirst, without, type Errors } from './formUtils';
 import { PageTitle } from './PageTitle';
 import styles from './compte.module.scss';

@@ -1,16 +1,15 @@
 'use client';
 
-import { AppLink } from '@/components/ui/AppLink/AppLink';
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { categories as defaultCategories } from '@/mocks/catalog';
 import type { Category } from '@/mocks/types';
 import { cx } from '@/lib/cx';
 import { cartLabel } from '@/lib/format';
 import { Badge } from '../../ui/Badge/Badge';
-import { Drawer } from '../../ui/Drawer/Drawer';
 import { IconButton } from '../../ui/IconButton/IconButton';
 import { Logo } from '../../ui/Logo/Logo';
-import { TextLink } from '../../ui/TextLink/TextLink';
+import { MegaMenu } from '../MegaMenu/MegaMenu';
+import { MobileMenu } from '../MobileMenu/MobileMenu';
 import styles from './TopNav.module.scss';
 
 export interface TopNavProps {
@@ -26,6 +25,10 @@ export interface TopNavProps {
   homeHref?: string;
   cartHref?: string;
   accountHref?: string;
+  /** Prénom du client connecté (entrée « compte » du menu mobile). */
+  firstName?: string;
+  /** Le drawer « Mon compte » est ouvert (aria-expanded du bouton). */
+  accountExpanded?: boolean;
   className?: string;
   onCart?: () => void;
   onSearch?: () => void;
@@ -33,7 +36,7 @@ export interface TopNavProps {
   onNavigate?: (e: MouseEvent<HTMLElement>, target: { label: string; href?: string }) => void;
 }
 
-/** En-tête : recherche, logo centré, panier avec Badge, compte, catégories ; en mobile, le menu ouvre un Drawer. */
+/** En-tête : recherche, logo centré, panier avec Badge, compte, rangée de catégories à méga-menu ; en mobile, le menu ouvre un Drawer à trois couches. */
 export function TopNav({
   categories = defaultCategories,
   activeCategory,
@@ -44,6 +47,8 @@ export function TopNav({
   homeHref = '/',
   cartHref = '/panier/',
   accountHref = '/compte/',
+  firstName,
+  accountExpanded,
   className,
   onCart,
   onSearch,
@@ -51,26 +56,19 @@ export function TopNav({
   onNavigate,
 }: TopNavProps) {
   const [menu, setMenu] = useState(false);
+  const burger = useRef<HTMLSpanElement>(null);
+  const accountAfterMenu = useRef(false);
+
+  // Entrée « compte » du menu mobile : le menu se ferme, puis le focus rejoint le bouton du menu (le drawer le retrouvera
+  // à sa fermeture) et le drawer s'ouvre.
+  useEffect(() => {
+    if (menu || !accountAfterMenu.current) return;
+    accountAfterMenu.current = false;
+    burger.current?.querySelector('button')?.focus({ preventScroll: true });
+    onAccount?.();
+  }, [menu, onAccount]);
 
   const search = <IconButton icon="search" label="Rechercher" onClick={onSearch} />;
-
-  function catLinks(cls: string) {
-    return categories.map((c) => {
-      const cur = activeCategory === c.label;
-      return (
-        <li key={c.label}>
-          <AppLink
-            href={c.href}
-            className={cx(cls, cur && styles.isCurrent)}
-            aria-current={cur ? 'page' : undefined}
-            onClick={onNavigate ? (e) => onNavigate(e, c) : undefined}
-          >
-            {c.label}
-          </AppLink>
-        </li>
-      );
-    });
-  }
 
   return (
     <header className={cx(styles.root, sticky && styles.sticky, className)}>
@@ -91,33 +89,38 @@ export function TopNav({
             <Badge count={cartCount} />
           </IconButton>
           <span className={styles.account}>
-            <IconButton icon="circle-user" label="Mon compte" href={onAccount ? undefined : accountHref} onClick={onAccount} />
+            <IconButton
+              icon="circle-user"
+              label="Mon compte"
+              href={onAccount ? undefined : accountHref}
+              expanded={onAccount ? accountExpanded : undefined}
+              onClick={onAccount}
+            />
           </span>
-          <span className={styles.menu}>
+          <span className={styles.menu} ref={burger}>
             <IconButton icon="menu" label="Ouvrir le menu" expanded={menu} onClick={() => setMenu(true)} />
           </span>
         </div>
       </div>
-      <nav className={styles.cats} aria-label="Catégories de la boutique">
-        <ul className={cx(styles.list, 'av-container')}>{catLinks(cx(styles.cat, 'body-medium'))}</ul>
-      </nav>
-      <Drawer open={menu} onClose={() => setMenu(false)} side="left" title="Menu" closeLabel="Fermer le menu">
-        <nav aria-label="Catégories du menu">
-          <ul className={styles.mlist}>{catLinks(cx(styles.mcat, 'h4'))}</ul>
-        </nav>
-        <ul className={cx(styles.mlist, styles.mlistSub)}>
-          <li>
-            <TextLink href={accountHref} iconLeft="circle-user">
-              Mon compte
-            </TextLink>
-          </li>
-          <li>
-            <TextLink href={cartHref} iconLeft="shopping-cart">
-              {cartLabel(cartCount)}
-            </TextLink>
-          </li>
-        </ul>
-      </Drawer>
+      <div className={styles.cats}>
+        <MegaMenu categories={categories} activeCategory={activeCategory} onNavigate={onNavigate} />
+      </div>
+      <MobileMenu
+        open={menu}
+        categories={categories}
+        activeCategory={activeCategory}
+        accountHref={accountHref}
+        firstName={firstName}
+        onAccount={
+          onAccount
+            ? () => {
+                accountAfterMenu.current = true;
+              }
+            : undefined
+        }
+        onClose={() => setMenu(false)}
+        onNavigate={onNavigate}
+      />
     </header>
   );
 }

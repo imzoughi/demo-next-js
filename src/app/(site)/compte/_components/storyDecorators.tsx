@@ -2,7 +2,7 @@
 import type { ComponentType, JSX } from 'react';
 import { accountData } from '@/mocks/account';
 import { stores } from '@/mocks/stores';
-import { AccountProvider } from './AccountProvider';
+import { AccountProvider } from '../../_components/AccountProvider';
 
 export function WithAccount(Story: ComponentType): JSX.Element {
   return (

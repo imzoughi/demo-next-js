@@ -1,8 +1,13 @@
 import type { CSSProperties } from 'react';
 import {
+  Amphora,
+  Armchair,
   ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
   Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   CircleAlert,
   CircleCheck,
@@ -25,8 +30,11 @@ import {
   SlidersHorizontal,
   Sprout,
   Star,
+  Table,
   Trash2,
   Truck,
+  Utensils,
+  UtensilsCrossed,
   X,
   type LucideIcon,
 } from 'lucide-react';
@@ -38,9 +46,14 @@ import styles from './Icon.module.scss';
 
 /** Icônes Lucide du design system (trait fin, couleur héritée). */
 const LUCIDE: Record<string, LucideIcon> = {
+  amphora: Amphora,
+  armchair: Armchair,
   'arrow-left': ArrowLeft,
+  'arrow-right': ArrowRight,
+  'arrow-up-right': ArrowUpRight,
   check: Check,
   'chevron-down': ChevronDown,
+  'chevron-left': ChevronLeft,
   'chevron-right': ChevronRight,
   'circle-alert': CircleAlert,
   'circle-check': CircleCheck,
@@ -63,15 +76,23 @@ const LUCIDE: Record<string, LucideIcon> = {
   'sliders-horizontal': SlidersHorizontal,
   sprout: Sprout,
   star: Star,
+  table: Table,
   'trash-2': Trash2,
   truck: Truck,
+  utensils: Utensils,
+  'utensils-crossed': UtensilsCrossed,
   x: X,
 };
 
 export const iconNames = [
+  'amphora',
+  'armchair',
   'arrow-left',
+  'arrow-right',
+  'arrow-up-right',
   'check',
   'chevron-down',
+  'chevron-left',
   'chevron-right',
   'circle-alert',
   'circle-check',
@@ -94,8 +115,11 @@ export const iconNames = [
   'sliders-horizontal',
   'sprout',
   'star',
+  'table',
   'trash-2',
   'truck',
+  'utensils',
+  'utensils-crossed',
   'x',
 ] as const;
 

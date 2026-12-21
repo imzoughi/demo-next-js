@@ -1,5 +1,5 @@
 import { accountData } from './account';
-import type { CartLine, Category, FilterGroup, Order, Product, SortOption } from './types';
+import type { CartLine, Category, CategoryColumn, FilterGroup, Order, Product, SortOption } from './types';
 
 export const products: Product[] = [
   {
@@ -85,13 +85,90 @@ export const products: Product[] = [
   },
 ];
 
+const PRODUCTS = '/liste-produits/';
+
+/** Colonne du méga-menu : tous les liens mènent à la liste de produits (pas encore de filtres par URL). */
+function column(label: string, links: string[]): CategoryColumn {
+  return { label, href: PRODUCTS, links: links.map((l) => ({ label: l, href: PRODUCTS })) };
+}
+
+/** Navigation à 3 niveaux. Contenu de démonstration inventé, à valider avec l'agence. */
 export const categories: Category[] = [
-  { label: 'Pots de plantes', href: '/liste-produits/' },
-  { label: 'Céramiques', href: '/liste-produits/' },
-  { label: 'Tables', href: '/liste-produits/' },
-  { label: 'Chaises', href: '/liste-produits/' },
-  { label: 'Vaisselle', href: '/liste-produits/' },
-  { label: 'Couverts', href: '/liste-produits/' },
+  {
+    label: 'Pots de plantes',
+    href: PRODUCTS,
+    icon: 'sprout',
+    columns: [
+      column('Par taille', ['Petits pots', 'Pots moyens', 'Grands pots']),
+      column('Par matière', ['Terre cuite', 'Céramique', 'Béton']),
+      column('Accessoires', ['Soucoupes', 'Supports', 'Cache-pots']),
+    ],
+    images: [{ title: 'Nouveautés', caption: 'Les pots de la saison', href: PRODUCTS }],
+  },
+  {
+    label: 'Céramiques',
+    href: PRODUCTS,
+    icon: 'amphora',
+    columns: [
+      column('Vases', ['Vases hauts', 'Vases bas', 'Vases design']),
+      column('Objets', ['Bougeoirs', 'Coupes', 'Sculptures']),
+      column('Collections', ['Graystone', 'Grès émaillé', 'Blanc classique']),
+    ],
+    images: [
+      { title: 'Vase Graystone', caption: 'Grès émaillé gris', href: PRODUCTS, image: '/images/img-10.png', imageAlt: '' },
+      { title: 'Collection blanche', caption: 'Lignes épurées', href: PRODUCTS, image: '/images/img-06.png', imageAlt: '' },
+    ],
+  },
+  {
+    label: 'Tables',
+    href: PRODUCTS,
+    icon: 'table',
+    columns: [
+      column('Tables basses', ['Chêne massif', 'Rangement intégré', 'Plateau amovible']),
+      column('Tables à manger', ['Rondes', 'Rectangulaires', 'Extensibles']),
+      column('Tables d’appoint', ['Bouts de canapé', 'Consoles', 'Bureaux']),
+    ],
+    images: [
+      { title: 'Table en chêne', caption: 'Fabriquée par des artisans', href: PRODUCTS, image: '/images/img-03.png', imageAlt: '' },
+      { title: 'Salon', caption: 'Idées d’aménagement', href: PRODUCTS, image: '/images/img-04.jpg', imageAlt: '' },
+    ],
+  },
+  {
+    label: 'Chaises',
+    href: PRODUCTS,
+    icon: 'armchair',
+    columns: [
+      column('Chaises', ['Chaise Dandy', 'Chaises empilables', 'Chaises de bar']),
+      column('Fauteuils', ['Fauteuil Dandy', 'Fauteuils en velours', 'Poufs']),
+      column('Tabourets', ['Tabourets bas', 'Tabourets de bar', 'Bancs']),
+    ],
+    images: [{ title: 'Chaise Dandy', caption: 'Coque noire, pieds en chêne', href: PRODUCTS, image: '/images/img-20.jpg', imageAlt: '' }],
+  },
+  {
+    label: 'Vaisselle',
+    href: PRODUCTS,
+    icon: 'utensils',
+    columns: [
+      column('Assiettes', ['Assiettes plates', 'Assiettes creuses', 'Assiettes à dessert']),
+      column('Verres et tasses', ['Verres', 'Tasses', 'Mugs']),
+      column('Service', ['Plats', 'Saladiers', 'Carafes']),
+    ],
+    images: [
+      { title: 'Table dressée', caption: 'Art de la table', href: PRODUCTS },
+      { title: 'Nouveautés', caption: 'Grès et porcelaine', href: PRODUCTS },
+    ],
+  },
+  {
+    label: 'Couverts',
+    href: PRODUCTS,
+    icon: 'utensils-crossed',
+    columns: [
+      column('Couverts', ['Fourchettes', 'Couteaux', 'Cuillères']),
+      column('Ménagères', ['12 pièces', '24 pièces', 'Coffrets cadeau']),
+      column('Service', ['Couverts de service', 'Louches', 'Pinces']),
+    ],
+    images: [{ title: 'Couverts en acier', caption: 'Finition brossée', href: PRODUCTS }],
+  },
 ];
 
 export const filterGroups: FilterGroup[] = [

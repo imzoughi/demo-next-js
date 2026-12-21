@@ -1,3 +1,5 @@
+import type { IconName } from '@/components/ui/Icon/Icon';
+
 /** Types du domaine boutique : la couche src/lib/api les expose, le backend les remplacera à l'identique. */
 export interface Dimension {
   label: string;
@@ -115,9 +117,35 @@ export interface HomeContent {
   newsletter: { title: string; text: string; benefits: string[] };
 }
 
+/** Lien de niveau 3 du méga-menu. */
+export interface CategoryLink {
+  label: string;
+  href: string;
+}
+
+/** Colonne de niveau 2 : un titre, ses liens de niveau 3 et le lien « Tout voir ». */
+export interface CategoryColumn {
+  label: string;
+  href: string;
+  links: CategoryLink[];
+}
+
+/** Image mise en avant du méga-menu (légende et lien). Sans image : emplacement neutre. */
+export interface CategoryImage {
+  title: string;
+  caption: string;
+  href: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+/** Niveau 1 de la navigation. L'icône, les colonnes et les images alimentent le méga-menu et le menu mobile. */
 export interface Category {
   label: string;
   href: string;
+  icon?: IconName;
+  columns?: CategoryColumn[];
+  images?: CategoryImage[];
 }
 
 /** Adresse postale du compte (livraison ou facturation). */
